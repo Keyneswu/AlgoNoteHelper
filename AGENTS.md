@@ -92,13 +92,10 @@ cd frontend && pnpm install && pnpm dev
 
 | 项 | 值 |
 |---|---|
-| 用户 | `ubuntu` |
-| Tailscale IP（优先） | `<TAILSCALE_IP>` |
-| 公网 IP（备选） | `<SERVER_IP>` |
+| 用户 / 地址 | 见本机 `.local/operations-private.md`（已 gitignore） |
 
 ```bash
-ssh ubuntu@<TAILSCALE_IP>          # Tailscale 优先
-# ssh ubuntu@<SERVER_IP>       # Tailscale 不可用时
+ssh <SSH_USER>@<SERVER_IP>       # Tailscale 优先
 cd ~/dev/projects/AlgoNoteHelper
 git pull
 docker compose up --build -d
@@ -109,22 +106,21 @@ docker compose up --build -d
 - 服务器 `.env` 只在主机上，不进 git；生产 URL 必须是 HTTPS 域名，不是 localhost
 - `pgdata` 命名卷会跨 `up --build` 保留；**不要**随意 `down -v`
 - Schema / Better Auth 迁移**不会**随 compose 自动跑；需要时再手动 Alembic / `pnpm dlx auth@latest migrate`
-- `.env.example` 继续用占位符；真实 IP 主要写在本文件与运维约定里，勿散落到示例配置
+- `.env.example` 继续用占位符；真实 IP、账号和密码只写在 `.local/operations-private.md`，不得提交
 
 ---
 
 ## 7. 测试账号（线上烟雾 / 截图）
 
-用于 live UI、截图、非破坏性检查。**不要**把账号写进 README 正文；本文件与 [`.cursor/rules/test-credentials.mdc`](.cursor/rules/test-credentials.mdc) 可保留。
+用于 live UI、截图、非破坏性检查。**不要**把账号写进 README 正文；任何提交到 git 的文件都不能写，只放在 `.local/operations-private.md`。
 
 | 项 | 值 |
 |---|---|
 | App | https://algonote.keyneswu.com |
-| Email | `<TEST_EMAIL>` |
-| Password | `<TEST_PASSWORD>` |
+| Email / Password | 见 `.local/operations-private.md` |
 | Role | `user`（非 admin） |
 
-- 管理员另有账号（如 `<ADMIN_EMAIL>`）——不要猜测或擅自改密
+- 管理员另有账号——不要猜测或擅自改密
 - 公开注册关闭；不要在 `/login` 尝试注册新用户
 
 ---
@@ -133,7 +129,7 @@ docker compose up --build -d
 
 测试/调用第三方 API 时，密钥统一查（勿让用户重复粘贴、勿凭空猜）：
 
-`<LOCAL_KEYS_FILE>`
+路径见 `.local/operations-private.md`
 
 用户本机常开 Clash Verge。遇超时、装包失败等，可在**当前 shell** 临时设代理后重试（不要默认改全局 git/npm）：
 

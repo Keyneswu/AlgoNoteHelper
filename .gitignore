@@ -42,3 +42,6 @@ frontend/.pnpm-store/
 
 # Git worktrees (local isolation)
 .worktrees/
+
+# Private ops notes (server address, test accounts)
+.local/
